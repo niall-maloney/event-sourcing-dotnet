@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message: "chore(deps):"
+    groups:
+      packages:
+        patterns:
+          -  "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message: "chore(deps):"
+    groups:
+      packages:
+        patterns:
+          -  "*"
