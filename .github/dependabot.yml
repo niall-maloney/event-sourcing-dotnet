@@ -4,7 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    commit-message: "chore(deps):"
+    commit-message: 
+      prefix: "chore(deps):"
     groups:
       packages:
         patterns:
@@ -14,7 +15,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    commit-message: "chore(deps):"
+    commit-message: 
+      prefix: "chore(deps):"
     groups:
       packages:
         patterns:
