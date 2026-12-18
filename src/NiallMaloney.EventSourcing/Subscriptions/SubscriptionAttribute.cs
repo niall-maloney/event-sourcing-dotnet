@@ -1,15 +1,9 @@
 namespace NiallMaloney.EventSourcing.Subscriptions;
 
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
-public class SubscriptionAttribute : Attribute
+public class SubscriptionAttribute(string streamName, CursorFromStream begin = CursorFromStream.Start) : Attribute
 {
-    public string StreamName { get; }
+    public string StreamName { get; } = streamName;
 
-    public CursorFromStream Begin { get; }
-
-    public SubscriptionAttribute(string streamName, CursorFromStream begin = CursorFromStream.Start)
-    {
-        StreamName = streamName;
-        Begin = begin;
-    }
+    public CursorFromStream Begin { get; } = begin;
 }

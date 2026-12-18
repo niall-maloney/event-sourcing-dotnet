@@ -2,8 +2,7 @@ namespace NiallMaloney.EventSourcing;
 
 public class EventHandler
 {
-    private readonly IDictionary<string, Func<IEvent, EventMetadata, Task>> _handlers =
-        new Dictionary<string, Func<IEvent, EventMetadata, Task>>();
+    private readonly Dictionary<string, Func<IEvent, EventMetadata, Task>> _handlers = [];
 
     protected void When<T>(Func<T, EventMetadata, Task> handler) where T : class, IEvent
     {

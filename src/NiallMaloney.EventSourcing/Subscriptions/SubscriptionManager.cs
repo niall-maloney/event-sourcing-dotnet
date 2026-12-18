@@ -10,7 +10,7 @@ public class SubscriptionManager
     private readonly ISubscriptionCursorRepository _cursorRepository;
     private readonly ISubscriber _subscriber;
     private readonly DeadLetterManager? _deadLetterManager;
-    private readonly ISet<StreamSubscription> _subscriptions = new HashSet<StreamSubscription>();
+    private readonly HashSet<StreamSubscription> _subscriptions = [];
 
     public SubscriptionManager(
         EventStoreClient eventStore,

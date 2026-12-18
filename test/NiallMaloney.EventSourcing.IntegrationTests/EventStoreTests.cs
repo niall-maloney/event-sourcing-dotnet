@@ -6,6 +6,7 @@ using Shouldly;
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
 // run eventstore-init.sh before running these tests as they rely on an ES instance
+[Trait("Category", "Integration")]
 public class EventStoreTests
 {
     private readonly EventStoreClient _client;

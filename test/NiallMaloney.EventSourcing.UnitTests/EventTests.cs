@@ -1,10 +1,9 @@
 using KurrentDB.Client;
 using NodaTime;
-using Shouldly;
 
 namespace NiallMaloney.EventSourcing.UnitTests;
 
-// TODO delete these tests
+[Trait("Category", "Unit")]
 public class EventTests
 {
     [Fact]

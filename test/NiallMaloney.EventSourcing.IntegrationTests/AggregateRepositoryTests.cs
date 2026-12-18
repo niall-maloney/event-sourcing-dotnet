@@ -1,5 +1,4 @@
 using System.Reflection;
-using EventStore.Client;
 using KurrentDB.Client;
 using Microsoft.Extensions.DependencyInjection;
 using NiallMaloney.EventSourcing.Aggregates;
@@ -10,6 +9,7 @@ using Shouldly;
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
 // run eventstore-init.sh before running these tests as they rely on an ES instance
+[Trait("Category", "Integration")]
 public class AggregateRepositoryTests
 {
     private readonly EventStoreClient _client;
