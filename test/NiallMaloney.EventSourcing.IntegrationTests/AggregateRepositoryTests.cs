@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 using NiallMaloney.EventSourcing.Aggregates;
 using NiallMaloney.EventSourcing.Shared.Stubs;
 using NiallMaloney.EventSourcing.Shared.Stubs.Events;
-using Shouldly;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 

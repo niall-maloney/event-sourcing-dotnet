@@ -7,7 +7,6 @@ using NiallMaloney.EventSourcing.IntegrationTests.Events;
 using NiallMaloney.EventSourcing.IntegrationTests.Subscribers;
 using NiallMaloney.EventSourcing.Shared.Stubs;
 using NiallMaloney.EventSourcing.Subscriptions;
-using Shouldly;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
