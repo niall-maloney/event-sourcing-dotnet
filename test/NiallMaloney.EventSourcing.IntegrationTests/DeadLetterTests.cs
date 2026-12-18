@@ -11,6 +11,7 @@ using Shouldly;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
+[Trait("Category", "Integration")]
 public class DeadLetterTests
 {
     private readonly ITestOutputHelper _output;

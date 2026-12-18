@@ -10,6 +10,7 @@ using Shouldly;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
+[Trait("Category", "Integration")]
 public class SubscriptionsTests
 {
     [Fact]

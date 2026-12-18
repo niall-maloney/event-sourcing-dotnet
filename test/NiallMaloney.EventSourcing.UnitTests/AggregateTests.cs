@@ -1,9 +1,9 @@
 using NiallMaloney.EventSourcing.Shared.Stubs;
 using NiallMaloney.EventSourcing.Shared.Stubs.Events;
-using Shouldly;
 
 namespace NiallMaloney.EventSourcing.UnitTests;
 
+[Trait("Category", "Unit")]
 public class AggregateTests
 {
     [Fact]

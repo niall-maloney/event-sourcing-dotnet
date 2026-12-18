@@ -1,9 +1,7 @@
 namespace NiallMaloney.EventSourcing.Subscriptions;
 
 [AttributeUsage(AttributeTargets.Class)]
-public class SubscriberNameAttribute : Attribute
+public class SubscriberNameAttribute(string name) : Attribute
 {
-    public string Name { get; }
-
-    public SubscriberNameAttribute(string name) => Name = name;
+    public string Name { get; } = name;
 }
