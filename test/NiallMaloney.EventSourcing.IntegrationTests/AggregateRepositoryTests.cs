@@ -48,13 +48,14 @@ public class AggregateRepositoryTests
     {
         //Arrange
         var counterId = NewGuidString();
+        var ct = TestContext.Current.CancellationToken;
 
         var events = new IEvent[]
         {
             new CountIncreased(counterId, 20, 20),
             new CountDecreased(counterId, 10, 10)
         };
-        await _client.AppendToStreamAsync($"counters-{counterId}", StreamState.NoStream, events);
+        await _client.AppendToStreamAsync($"counters-{counterId}", StreamState.NoStream, events, cancellationToken: ct);
 
         //Act
         var counter = await _repository.LoadAggregate<Counter>(counterId);

@@ -25,16 +25,17 @@ public class EventStoreTests
         var streamId = Guid.NewGuid().ToString();
         var testId = Guid.NewGuid().ToString();
         var unitTested = new UnitTested(testId);
+        var ct = TestContext.Current.CancellationToken;
 
         //Act
-        await _client.AppendToStreamAsync(streamId, StreamState.NoStream, [unitTested]);
+        await _client.AppendToStreamAsync(streamId, StreamState.NoStream, [unitTested], cancellationToken: ct);
 
         var enumerable =
             await _client.ReadStreamAsync(streamId, StreamPosition.Start, Direction.Forwards,
-                resolveLinkTos: true);
+                resolveLinkTos: true, cancellationToken: ct);
 
         //Assert
-        var events = await enumerable!.ToListAsync();
+        var events = await enumerable!.ToListAsync(cancellationToken: ct);
         events.Count.ShouldBe(1);
 
         var envelope = events.Single();
@@ -56,14 +57,15 @@ public class EventStoreTests
         var streamId = Guid.NewGuid().ToString();
         var testId = Guid.NewGuid().ToString();
         UnitTested[] unitTestedEvents = [new(testId), new(testId), new(testId)];
+        var ct = TestContext.Current.CancellationToken;
 
         //Act
-        await _client.AppendToStreamAsync(streamId, StreamState.NoStream, unitTestedEvents);
+        await _client.AppendToStreamAsync(streamId, StreamState.NoStream, unitTestedEvents, cancellationToken: ct);
 
-        var enumerable = await _client.ReadStreamFromBeginningAsync(streamId, resolveLinkTos: true);
+        var enumerable = await _client.ReadStreamFromBeginningAsync(streamId, resolveLinkTos: true, cancellationToken: ct);
 
         //Assert
-        var events = await enumerable!.ToListAsync();
+        var events = await enumerable!.ToListAsync(cancellationToken: ct);
         events.Count.ShouldBe(3);
 
         var position = 0UL;

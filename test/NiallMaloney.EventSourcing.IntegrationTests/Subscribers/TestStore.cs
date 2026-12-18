@@ -6,7 +6,7 @@ public class TestStore
 
     public void Add(string key)
     {
-        if (Tests.ContainsKey(key))
+        if (Tests.TryGetValue(key, out var _))
         {
             Tests[key]++;
         }
