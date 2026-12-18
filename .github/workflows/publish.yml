@@ -44,9 +44,9 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
       - name: Test
-        run: dotnet test --configuration Release --no-build --verbosity normal
+        run: dotnet test --configuration Release --no-restore  --no-build --verbosity normal
       - name: Pack
-        run: dotnet pack --configuration Release /p:Version=${VERSION} --no-build --output .
+        run: dotnet pack --configuration Release /p:Version=${VERSION} --no-restore --no-build --output .
       - name: Push
         run: dotnet nuget push NiallMaloney.EventSourcing.${VERSION}.nupkg --source https://nuget.pkg.github.com/niall-maloney/index.json --api-key ${GITHUB_TOKEN}
         env:
