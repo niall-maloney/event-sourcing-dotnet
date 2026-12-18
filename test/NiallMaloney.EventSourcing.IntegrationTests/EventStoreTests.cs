@@ -1,7 +1,6 @@
 using System.Reflection;
 using KurrentDB.Client;
 using NiallMaloney.EventSourcing.IntegrationTests.Events;
-using Shouldly;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
