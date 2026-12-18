@@ -8,7 +8,6 @@ using NiallMaloney.EventSourcing.IntegrationTests.Subscribers;
 using NiallMaloney.EventSourcing.Shared.Stubs;
 using NiallMaloney.EventSourcing.Subscriptions;
 using Shouldly;
-using Xunit.Abstractions;
 
 namespace NiallMaloney.EventSourcing.IntegrationTests;
 
