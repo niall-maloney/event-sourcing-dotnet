@@ -5,7 +5,7 @@
     <NoWarn>$(NoWarn);NU1507</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="GitHubActionsTestLogger" Version="3.0.6" />
     <PackageVersion Include="KurrentDB.Client" Version="1.6.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
