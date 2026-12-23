@@ -16,15 +16,15 @@ public abstract class Aggregate
     public int Version { get; protected set; }
 
     private ImmutableArray<EventEnvelope<IEvent>> _savedEvents = [];
-    public ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
-    public StreamState SavedRevision { get; private set; } = StreamState.NoStream;
+    internal ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
+    internal StreamState SavedRevision { get; private set; } = StreamState.NoStream;
 
     private readonly Queue<IEvent> _unsavedEvents = new();
     public ImmutableArray<IEvent> UnsavedEvents => [.. _unsavedEvents];
 
     private readonly Dictionary<Type, Action<IEvent>> _handlers = [];
 
-    public void CommitSavedEvents(int count, StreamState savedRevision)
+    internal void CommitSavedEvents(int count, StreamState savedRevision)
     {
         if (count < 0 || count > _unsavedEvents.Count)
         {
@@ -53,7 +53,7 @@ public abstract class Aggregate
         _unsavedEvents.Enqueue(evnt);
     }
 
-    public void ReplayEvent(EventEnvelope<IEvent> eventEnvelope)
+    internal void ReplayEvent(EventEnvelope<IEvent> eventEnvelope)
     {
         ApplyEvent(eventEnvelope.Event);
         SavedRevision = eventEnvelope.Metadata.AggregatedStreamPosition;

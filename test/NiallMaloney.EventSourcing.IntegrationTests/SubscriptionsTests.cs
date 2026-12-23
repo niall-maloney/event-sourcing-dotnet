@@ -16,7 +16,7 @@ public class SubscriptionsTests
     public async Task GivenSubscriptionRegistered_WhenEventsCommitted_ThenEventHandlerCalled()
     {
         //Arrange
-        var cancellationToken = CancellationToken.None;
+        var cancellationToken = TestContext.Current.CancellationToken;
         var services = new ServiceCollection();
         services.AddEventStore(Options.KurrentDB, [Assembly.GetAssembly(typeof(UnitTested))!]!)
             .AddSubscriber<TestSubscriberFromStreamStart>()
@@ -64,7 +64,7 @@ public class SubscriptionsTests
         GivenSubscriptionRegistered_WithCursorFromStreamEnd_WhenEventsCommitted_ThenEventHandlerCalled()
     {
         //Arrange
-        var cancellationToken = CancellationToken.None;
+        var cancellationToken = TestContext.Current.CancellationToken;
         var services = new ServiceCollection();
         services.AddEventStore(Options.KurrentDB, [Assembly.GetAssembly(typeof(UnitTested))!]!)
             .AddSubscriber<TestSubscriberFromStreamEnd>()
