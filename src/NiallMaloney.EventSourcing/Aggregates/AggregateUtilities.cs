@@ -1,6 +1,4 @@
 using System.Reflection;
-using EventStore.Client;
-using KurrentDB.Client;
 
 namespace NiallMaloney.EventSourcing.Aggregates;
 
@@ -20,8 +18,4 @@ public static class AggregateUtilities
 
         return categoryAttribute.Category;
     }
-
-    public static StreamState GetLastSavedRevision(this Aggregate aggregate) =>
-        aggregate.SavedEvents.LastOrDefault()?.Metadata.AggregatedStreamPosition ??
-        StreamState.NoStream;
 }

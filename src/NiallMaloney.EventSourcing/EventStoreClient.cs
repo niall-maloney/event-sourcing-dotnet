@@ -45,17 +45,18 @@ public class EventStoreClient
                 EventMetadata.FromResolvedEvent(resolvedEvent)));
     }
 
-    public async Task AppendToStreamAsync(
+    public async Task<StreamState> AppendToStreamAsync(
         string streamName,
         StreamState expectedState,
         IReadOnlyCollection<IEvent> events,
         CancellationToken cancellationToken = default)
     {
-        await _eventStore.AppendToStreamAsync(streamName, expectedState,
-            events.Select(
-                e => new EventData(Uuid.NewUuid(), IEvent.GetEventType(e.GetType()),
-                    _serializer.Serialize(e))),
-            cancellationToken: cancellationToken);
+        var result = await _eventStore.AppendToStreamAsync(streamName, expectedState,
+             events.Select(
+                 e => new EventData(Uuid.NewUuid(), IEvent.GetEventType(e.GetType()),
+                     _serializer.Serialize(e))),
+             cancellationToken: cancellationToken);
+        return result.NextExpectedStreamState;
     }
 
     public async Task<StreamSubscription> SubscribeToStreamAsync(
