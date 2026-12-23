@@ -14,22 +14,21 @@ public abstract class Aggregate
 
     public int Version { get; protected set; }
 
-    private ImmutableArray<EventEnvelope<IEvent>> _savedEvents =
-        ImmutableArray<EventEnvelope<IEvent>>.Empty;
-
+    private ImmutableArray<EventEnvelope<IEvent>> _savedEvents =[];
     public ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
 
     private readonly Queue<IEvent> _unsavedEvents = new();
-    public ImmutableArray<IEvent> UnsavedEvents => _unsavedEvents.ToImmutableArray();
+    public ImmutableArray<IEvent> UnsavedEvents => [.. _unsavedEvents];
 
-    private readonly IDictionary<Type, Action<IEvent>> _handlers =
-        new Dictionary<Type, Action<IEvent>>();
+    private readonly Dictionary<Type, Action<IEvent>> _handlers = [];
 
-    public ImmutableArray<IEvent> DequeueUnsavedEvents()
+    public void CommitSavedEvents(int count)
     {
-        var unsavedEvents = UnsavedEvents;
-        _unsavedEvents.Clear();
-        return unsavedEvents;
+        do
+        {
+            _unsavedEvents.Dequeue();
+            count--;
+        } while (count > 0);
     }
 
     protected void When<T>(Action<T> handler) where T : class, IEvent

@@ -29,14 +29,15 @@ public class AggregateRepository
     {
         var streamName = AggregateUtilities.GetStreamName<T>(aggregate.Id);
 
-        var unsavedEvents = aggregate.DequeueUnsavedEvents();
+        var unsavedEvents = aggregate.UnsavedEvents;
         if (!unsavedEvents.Any())
         {
             return;
         }
 
         var expectedRevision = aggregate.GetLastSavedRevision();
-
         await _eventStore.AppendToStreamAsync(streamName, expectedRevision, unsavedEvents);
+
+        aggregate.CommitSavedEvents(unsavedEvents.Length);
     }
 }

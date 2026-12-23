@@ -17,6 +17,6 @@ public interface ISubscriber
 
     public static string GetSubscriberName(Type type) =>
         (type.GetCustomAttribute<SubscriberNameAttribute>() ??
-         throw new InvalidOperationException($"Missing \"SubscriptionAttribute\" on {type.Name}."))
+         throw new InvalidOperationException($"Missing \"SubscriberNameAttribute\" on {type.Name}."))
         .Name;
 }

@@ -1,8 +1,10 @@
+using System.Collections.Concurrent;
+
 namespace NiallMaloney.EventSourcing.IntegrationTests.Subscribers;
 
 public class TestStore
 {
-    public IDictionary<string, int> Tests { get; } = new Dictionary<string, int>();
+    public Dictionary<string, int> Tests { get; } = [];
 
     public void Add(string key)
     {
