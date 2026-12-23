@@ -65,7 +65,7 @@ public class AggregateTests
         var counter = new Counter();
 
         //Act
-        var action = () => counter.Increase(-10);
+        void action() => counter.Increase(-10);
 
         //Assert
         Should.Throw<InvalidOperationException>(action);
