@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using KurrentDB.Client;
 
 namespace NiallMaloney.EventSourcing.Aggregates;
 
@@ -14,21 +15,28 @@ public abstract class Aggregate
 
     public int Version { get; protected set; }
 
-    private ImmutableArray<EventEnvelope<IEvent>> _savedEvents =[];
+    private ImmutableArray<EventEnvelope<IEvent>> _savedEvents = [];
     public ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
+    public StreamState SavedRevision { get; private set; } = StreamState.NoStream;
 
     private readonly Queue<IEvent> _unsavedEvents = new();
     public ImmutableArray<IEvent> UnsavedEvents => [.. _unsavedEvents];
 
     private readonly Dictionary<Type, Action<IEvent>> _handlers = [];
 
-    public void CommitSavedEvents(int count)
+    public void CommitSavedEvents(int count, StreamState savedRevision)
     {
-        do
+        if (count < 0 || count > _unsavedEvents.Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(count));
+        }
+
+        for (var i = 0; i < count; i++)
         {
             _unsavedEvents.Dequeue();
-            count--;
-        } while (count > 0);
+        }
+
+        SavedRevision = savedRevision;
     }
 
     protected void When<T>(Action<T> handler) where T : class, IEvent
@@ -48,6 +56,7 @@ public abstract class Aggregate
     public void ReplayEvent(EventEnvelope<IEvent> eventEnvelope)
     {
         ApplyEvent(eventEnvelope.Event);
+        SavedRevision = eventEnvelope.Metadata.AggregatedStreamPosition;
         _savedEvents = _savedEvents.Add(eventEnvelope);
     }
 

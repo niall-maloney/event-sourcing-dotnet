@@ -34,7 +34,6 @@ public class AggregateRepositoryTests
         var counter = await _repository.LoadAggregate<Counter>(counterId);
 
         //Assert
-
         counter.ShouldSatisfyAllConditions(
             () => counter.ShouldNotBeNull(),
             () => counter.ShouldBeOfType<Counter>(),
@@ -61,7 +60,6 @@ public class AggregateRepositoryTests
         var counter = await _repository.LoadAggregate<Counter>(counterId);
 
         //Assert
-
         counter.ShouldSatisfyAllConditions(
             () => counter.ShouldNotBeNull(),
             () => counter.ShouldBeOfType<Counter>(),
@@ -94,6 +92,48 @@ public class AggregateRepositoryTests
             () => counter.Version.ShouldBe(2),
             () => counter.CurrentCount.ShouldBe(10),
             () => counter.UnsavedEvents.ShouldBeEmpty());
+    }
+
+    [Fact]
+    public async Task GivenAggregateSavedTwice_WHenReloaded_ThenBothBatchesArePresent()
+    {
+        //Arrange
+        var counterId = NewGuidString();
+        var counter = await _repository.LoadAggregate<Counter>(counterId);
+
+        //Act
+        counter.Increase(10);
+        await _repository.SaveAggregate(counter);
+
+        counter.Increase(5);
+        await _repository.SaveAggregate(counter);
+
+        //Assert
+        var reloaded = await _repository.LoadAggregate<Counter>(counterId);
+        reloaded.Version.ShouldBe(2);
+        reloaded.CurrentCount.ShouldBe(15);
+        reloaded.UnsavedEvents.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task GivenAppendFails_WhenAggregateIsSaved_ThenUnsavedEventsAreRetained()
+    {
+        //Arrange
+        var counterId = NewGuidString();
+        var counter = new Counter { Id = counterId };
+
+        counter.Increase(20);
+        await _repository.SaveAggregate(counter);
+
+        //Act
+        var loaded = await _repository.LoadAggregate<Counter>(counterId);
+        loaded.Increase(5);
+
+        await _client.AppendToStreamAsync($"counters-{counterId}", StreamState.Any, [new CountIncreased(counterId, 25, 5)], TestContext.Current.CancellationToken);
+
+        //Assert
+        await Should.ThrowAsync<WrongExpectedVersionException>(() => _repository.SaveAggregate(loaded));
+        loaded.UnsavedEvents.ShouldBe(new IEvent[] { new CountIncreased(counterId, 25, 5) });
     }
 
     private static string NewGuidString() => Guid.NewGuid().ToString();

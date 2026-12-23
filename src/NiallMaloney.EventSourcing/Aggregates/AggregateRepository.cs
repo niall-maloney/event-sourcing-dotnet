@@ -1,10 +1,8 @@
 namespace NiallMaloney.EventSourcing.Aggregates;
 
-public class AggregateRepository
+public class AggregateRepository(EventStoreClient eventStore)
 {
-    private readonly EventStoreClient _eventStore;
-
-    public AggregateRepository(EventStoreClient eventStore) => _eventStore = eventStore;
+    private readonly EventStoreClient _eventStore = eventStore;
 
     public async Task<T> LoadAggregate<T>(string id) where T : Aggregate, new()
     {
@@ -35,9 +33,8 @@ public class AggregateRepository
             return;
         }
 
-        var expectedRevision = aggregate.GetLastSavedRevision();
-        await _eventStore.AppendToStreamAsync(streamName, expectedRevision, unsavedEvents);
+        var savedRevision = await _eventStore.AppendToStreamAsync(streamName, aggregate.SavedRevision, unsavedEvents);
 
-        aggregate.CommitSavedEvents(unsavedEvents.Length);
+        aggregate.CommitSavedEvents(unsavedEvents.Length, savedRevision);
     }
 }
