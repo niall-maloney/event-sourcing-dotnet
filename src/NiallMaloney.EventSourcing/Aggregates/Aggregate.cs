@@ -16,7 +16,7 @@ public abstract class Aggregate
     public int Version { get; protected set; }
 
     private ImmutableArray<EventEnvelope<IEvent>> _savedEvents = [];
-    internal ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
+    public ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
     internal StreamState SavedRevision { get; private set; } = StreamState.NoStream;
 
     private readonly Queue<IEvent> _unsavedEvents = new();
@@ -56,8 +56,8 @@ public abstract class Aggregate
     internal void ReplayEvent(EventEnvelope<IEvent> eventEnvelope)
     {
         ApplyEvent(eventEnvelope.Event);
-        SavedRevision = eventEnvelope.Metadata.AggregatedStreamPosition;
         _savedEvents = _savedEvents.Add(eventEnvelope);
+        SavedRevision = eventEnvelope.Metadata.AggregatedStreamPosition;
     }
 
     private void ApplyEvent(IEvent evnt)
