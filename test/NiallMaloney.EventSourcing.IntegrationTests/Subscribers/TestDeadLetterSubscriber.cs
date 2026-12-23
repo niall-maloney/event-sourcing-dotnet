@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using NiallMaloney.EventSourcing.IntegrationTests.Events;
 using NiallMaloney.EventSourcing.Subscriptions;
 
@@ -34,7 +35,7 @@ public class TestDeadLetterSubscriber : SubscriberBase
 
 public class DeadLetterFlags
 {
-    private Dictionary<string, bool> Flags { get; } = new();
+    private ConcurrentDictionary<string, bool> Flags { get; } = new();
     public bool ShouldDeadLetter(string testId) => Flags.TryGetValue(testId, out var flag) && flag;
-    public void SetFlag(string testId, bool flag) => Flags[testId] = flag;
+    public void SetFlag(string testId, bool flag) => Flags.AddOrUpdate(testId, flag, (k, v) => flag);
 }

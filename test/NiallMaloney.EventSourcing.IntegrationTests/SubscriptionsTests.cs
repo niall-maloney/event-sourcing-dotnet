@@ -51,7 +51,7 @@ public class SubscriptionsTests
         await client.AppendToStreamAsync(streamId, StreamState.NoStream, unitTestedEvents,
             cancellationToken);
         await WaitForSubscriptionToCatchup(cursorRepository, subscriberName, categoryStreamName,
-            expectedCategoryStreamLength);
+            expectedCategoryStreamLength, cancellationToken);
         await subscriptionsManager.StopAsync(cancellationToken);
 
         //Assert
@@ -97,7 +97,7 @@ public class SubscriptionsTests
         await client.AppendToStreamAsync(streamId, StreamState.NoStream, unitTestedEvents,
             cancellationToken);
         await WaitForSubscriptionToCatchup(cursorRepository, subscriberName, categoryStreamName,
-            expectedCategoryStreamLength);
+            expectedCategoryStreamLength, cancellationToken);
         await subscriptionsManager.StopAsync(cancellationToken);
 
         //Assert
@@ -114,11 +114,11 @@ public class SubscriptionsTests
         }
 
         // fire off random event so category stream exists
-        var streamId = $"tests-{Guid.NewGuid().ToString()}";
+        var streamId = $"tests-{Guid.NewGuid()}";
         await client.AppendToStreamAsync(streamId, StreamState.NoStream, [new UnitTested(streamId)],
             cancellationToken);
 
-        while ((await GetCategoryStreamLength(client, "$ce-deadletter_tests")) < 1)
+        while ((await GetCategoryStreamLength(client, "$ce-tests")) < 1)
         {
             await Task.Delay(50, cancellationToken);
         }
@@ -128,12 +128,13 @@ public class SubscriptionsTests
         ISubscriptionCursorRepository cursorRepository,
         string subscriberName,
         string categoryStreamName,
-        ulong expectedCategoryStreamLength)
+        ulong expectedCategoryStreamLength,
+        CancellationToken cancellationToken)
     {
         while (await GetSubscriptionCursor(cursorRepository, subscriberName, categoryStreamName) <
                expectedCategoryStreamLength)
         {
-            await Task.Delay(50);
+            await Task.Delay(50, cancellationToken);
         }
     }
 
