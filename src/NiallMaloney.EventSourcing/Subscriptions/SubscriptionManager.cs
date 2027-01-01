@@ -63,11 +63,10 @@ public class SubscriptionManager
     private async Task StoreDeadLetter(EventEnvelope<IEvent> evnt, string subscriberName,
         string streamName)
     {
-        var subscriptionEventNumber = evnt.Metadata.StreamPosition;
+        var subscriptionEventNumber = evnt.Metadata.AggregatedStreamPosition;
         var deadLetterId = DeadLetterId(subscriberName, streamName, subscriptionEventNumber);
         await _deadLetterManager!.StoreDeadLetter(new EventDeadLetter(deadLetterId, subscriberName,
-            streamName,
-            subscriptionEventNumber, evnt.Event, evnt.Metadata, DateTime.UtcNow.ToInstant()));
+            streamName, subscriptionEventNumber, evnt.Event, evnt.Metadata, DateTime.UtcNow.ToInstant()));
     }
 
     public Task StopAsync(CancellationToken _)
