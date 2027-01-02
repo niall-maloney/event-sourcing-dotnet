@@ -6,7 +6,7 @@ public record EventDeadLetter(
     string Id,
     string SubscriberName,
     string SubscriptionStreamId,
-    ulong SubscriptionEventNumber,
+    ulong StreamEventNumber,
     object Event,
     EventMetadata Metadata,
     Instant DeadLetteredAt);
