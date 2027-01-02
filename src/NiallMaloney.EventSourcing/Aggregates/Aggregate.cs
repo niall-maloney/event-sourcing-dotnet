@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using KurrentDB.Client;
 
 namespace NiallMaloney.EventSourcing.Aggregates;
 
@@ -13,18 +12,18 @@ public abstract class Aggregate
         init => _id = value;
     }
 
-    public int Version { get; protected set; }
+    public int Version { get; private set; }
 
     private ImmutableArray<EventEnvelope<IEvent>> _savedEvents = [];
     public ImmutableArray<EventEnvelope<IEvent>> SavedEvents => _savedEvents;
-    internal StreamState SavedRevision { get; private set; } = StreamState.NoStream;
+    internal ulong? SavedRevision { get; private set; } = null;
 
     private readonly Queue<IEvent> _unsavedEvents = new();
     public ImmutableArray<IEvent> UnsavedEvents => [.. _unsavedEvents];
 
     private readonly Dictionary<Type, Action<IEvent>> _handlers = [];
 
-    internal void CommitSavedEvents(int count, StreamState savedRevision)
+    internal void CommitSavedEvents(int count, ulong savedRevision)
     {
         if (count < 0 || count > _unsavedEvents.Count)
         {

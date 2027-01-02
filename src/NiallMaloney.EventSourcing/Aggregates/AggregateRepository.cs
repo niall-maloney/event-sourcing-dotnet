@@ -1,3 +1,5 @@
+using KurrentDB.Client;
+
 namespace NiallMaloney.EventSourcing.Aggregates;
 
 public class AggregateRepository(EventStoreClient eventStore)
@@ -33,8 +35,9 @@ public class AggregateRepository(EventStoreClient eventStore)
             return;
         }
 
-        var savedRevision = await _eventStore.AppendToStreamAsync(streamName, aggregate.SavedRevision, unsavedEvents);
+        var expectedState = aggregate.SavedRevision ?? StreamState.NoStream;
+        var streamState = await _eventStore.AppendToStreamAsync(streamName, expectedState, unsavedEvents);
 
-        aggregate.CommitSavedEvents(unsavedEvents.Length, savedRevision);
+        aggregate.CommitSavedEvents(unsavedEvents.Length, (ulong)streamState.ToInt64());
     }
 }

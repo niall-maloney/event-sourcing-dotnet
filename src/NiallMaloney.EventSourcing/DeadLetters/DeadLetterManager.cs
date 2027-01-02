@@ -56,7 +56,6 @@ public class DeadLetterManager
     public static string NewId(string subscriberName, string streamName, string eventNumber) =>
         DeterministicIdFactory.NewId(subscriberName, streamName, eventNumber);
 
-    private IList<ISubscriber> GetSubscribers(EventDeadLetter deadLetter) => _subscribers
-        .Where(s => ISubscriber.GetSubscriberName(s.GetType()) == deadLetter.SubscriberName)
-        .ToList();
+    private List<ISubscriber> GetSubscribers(EventDeadLetter deadLetter) =>
+        [.. _subscribers.Where(s => ISubscriber.GetSubscriberName(s.GetType()) == deadLetter.SubscriberName)];
 }
